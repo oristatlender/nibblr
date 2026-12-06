@@ -77,8 +77,8 @@ begin
   end if;
 end $$;
 
-revoke all on function public.track_event, public.join_waitlist from public;
-grant execute on function public.track_event, public.join_waitlist to anon;
+revoke all on function public.track_event(text,text,text,text,text,text,text,text), public.join_waitlist(text,text,text,text,text,text,text,text) from public, anon, authenticated;
+grant execute on function public.track_event(text,text,text,text,text,text,text,text), public.join_waitlist(text,text,text,text,text,text,text,text) to anon;
 
 -- ---------- Ready-made reports (only visible to you in the dashboard) ----------
 
@@ -94,7 +94,7 @@ from public.page_events group by session_id;
 
 -- Daily totals: visits, bounces, signups and conversion rate.
 create or replace view public.stats_daily with (security_invoker = true) as
-select (started_at at time zone 'America/Los_Angeles')::date as day,
+select (started_at at time zone 'America/Chicago')::date as day,
        count(*) as visits,
        count(*) filter (where not engaged and not signed_up) as bounces,
        round(100.0 * count(*) filter (where not engaged and not signed_up) / nullif(count(*), 0), 1) as bounce_rate_pct,

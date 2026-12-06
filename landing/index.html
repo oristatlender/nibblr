@@ -257,9 +257,10 @@ footer{padding:28px max(5vw,20px);font-size:14px;color:var(--mut);display:flex;f
 
 <script>
 {
-// Where signups and visit counts are sent (Supabase). Left empty, the page runs in preview mode.
-const SUPABASE_URL = '';
-const SUPABASE_KEY = '';
+// Where signups and visit counts are sent (Supabase project "nibblr"). Empty both to run in preview mode.
+const SUPABASE_URL = 'https://pmwagntbzawhauyofjlb.supabase.co';
+// Public "anon" key: safe to publish. It can only call the two add-a-row functions, never read data.
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBtd2FnbnRiemF3aGF1eW9mamxiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1OTYwNzAsImV4cCI6MjExMjE3MjA3MH0.69FHD-0goZDkK7UEiKKtEykkBvbWHoeTlJUmYDjTw0A';
 const live = SUPABASE_URL && SUPABASE_KEY;
 const root = document.documentElement;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
