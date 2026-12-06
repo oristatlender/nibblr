@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nibblr: stop biting your nails</title>
+<meta name="description" content="A few minutes a day to break the nail biting habit, based on Habit Reversal Training. Join the waitlist.">
+<meta property="og:title" content="Nibblr: stop biting your nails">
+<meta property="og:description" content="A few minutes a day to break the habit, based on Habit Reversal Training. Join the waitlist.">
+<meta property="og:image" content="img/today.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23262624'/%3E%3Cpath d='M20 40c0-10 5-18 12-18s12 8 12 18' fill='none' stroke='%23F7F4EE' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: warm, calm, brief. One clear ask: join the waitlist.
+IDEA: a launch page in the Stripe / ChatGPT family; centred invitation, the app rising from below like a reveal.
+PICTURE: one phone, cropped by the fold, over a slow breathing glow of the accent colour.
+COLOUR and TYPE: eggshell ground, dark charcoal ink, one blue accent for the button and the glow. Geist.
+LAYOUT: hero, how it works with a slim research note, questions, closing invitation, footer. Motion: soft entrances, count-up, gentle float.
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f4ee,#1c1c1b);--ink:light-dark(#262624,#efebe3);--mut:light-dark(#6f6b63,#a8a399);
+--card:light-dark(#fffdf9,#232321);--line:light-dark(#e3ded4,#33322f);
+--ac:#3b66e0;--ac-ink:#ffffff;--ac-soft:light-dark(#dfe6f9,#26304a);
+--ease:cubic-bezier(.22,1,.36,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-accent=sun]{--ac:#f2c230;--ac-ink:#262624;--ac-soft:light-dark(#f8ecc4,#3a3320)}
+:root[data-accent=apricot]{--ac:#ee8a4f;--ac-ink:#262624;--ac-soft:light-dark(#f8dfcd,#3d2b20)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Geist,ui-sans-serif,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+.band{padding:clamp(72px,9vw,120px) max(5vw,20px)}
+.wrap{max-width:1120px;margin:0 auto}
+h1,h2,h3{margin:0;font-weight:600;text-wrap:balance}
+h1{font-size:clamp(44px,7vw,88px);line-height:1.02;letter-spacing:-.045em}
+h2{font-size:clamp(32px,4.2vw,52px);line-height:1.04;letter-spacing:-.035em}
+h3{font-size:19px;line-height:1.3;letter-spacing:-.015em}
+p{margin:0}
+.lede{font-size:clamp(18px,1.6vw,21px);color:var(--mut);line-height:1.45}
+
+/* nav */
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+.top.s{border-color:var(--line)}
+.top .wrap{display:flex;align-items:center;gap:28px;height:64px;padding:0 max(5vw,20px);max-width:calc(1120px + 10vw)}
+.logo{display:flex;align-items:center;gap:9px;font-weight:600;font-size:20px;letter-spacing:-.03em;text-decoration:none}
+.logo svg{width:26px;height:26px}
+.top nav{display:flex;gap:26px;font-size:15px;color:var(--mut);margin-left:auto}
+.top nav a{text-decoration:none;transition:color .2s}
+.top nav a:hover{color:var(--ink)}
+.pill{display:inline-flex;align-items:center;height:40px;padding:0 18px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-size:15px;font-weight:500;transition:transform .2s var(--ease)}
+.pill:hover{transform:translateY(-1px)}
+@media(max-width:700px){.top nav{display:none}.pill{margin-left:auto}}
+
+/* hero */
+.dark{position:relative;overflow:hidden;background:#262624;color:#efebe3;--ink:#efebe3;--mut:#a8a399;--line:#3a3936;--card:#2f2f2d;--ac-soft:color-mix(in srgb,var(--ac) 24%,#262624);border-radius:clamp(24px,3vw,36px);margin:0 max(2.5vw,10px)}
+.hero{padding-top:clamp(56px,7vw,96px);padding-bottom:0}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero .copy{padding-bottom:clamp(56px,7vw,96px)}
+.hero h1{max-width:11ch}
+.hero .lede{margin-top:22px;max-width:34ch}
+.label{position:absolute;right:4%;top:4%;z-index:2;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 80%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:13px;color:var(--mut)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .copy{padding-bottom:0}.label{right:auto;left:4%}}
+.join{max-width:480px;margin:36px 0 0}
+.end .join{margin:36px auto 0}
+form.wl{display:flex;gap:6px;padding:6px;border:1px solid var(--line);border-radius:999px;background:var(--card);box-shadow:0 1px 2px rgba(38,38,36,.04),0 12px 32px -16px rgba(38,38,36,.18);transition:border-color .2s,box-shadow .2s}
+form.wl:focus-within{border-color:var(--ac);box-shadow:0 0 0 4px var(--ac-soft)}
+form.wl.shake{animation:shake .4s}
+form.wl input{flex:1;font:400 16px Geist,system-ui,sans-serif;padding:0 8px 0 18px;height:50px;border:0;background:transparent;color:var(--ink);outline:none}
+form.wl input::placeholder{color:var(--mut)}
+.btn{position:relative;overflow:hidden;flex:none;height:50px;padding:0 24px;border:0;border-radius:999px;background:var(--ac);color:var(--ac-ink);font:500 16px Geist,system-ui,sans-serif;cursor:pointer;transition:transform .2s var(--ease),filter .2s}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-100%)}
+.btn:hover{filter:brightness(1.05)}
+.btn:hover::after{transform:translateX(100%);transition:transform .8s var(--ease)}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.btn[disabled]{opacity:.7;cursor:wait}
+.note{margin-top:14px;font-size:14px;color:var(--mut)}
+.err{margin-top:12px;font-size:15px;color:#c4320a;display:none}
+.done{display:none;gap:14px;align-items:center;justify-content:center;padding:18px 22px;border-radius:24px;background:var(--ac-soft);text-align:left;animation:pop .6s var(--ease)}
+.done svg{flex:none;width:32px;height:32px}
+.done circle{fill:var(--ac)}
+.done path{fill:none;stroke:var(--ac-ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:20;stroke-dashoffset:20;animation:draw .5s .25s var(--ease) forwards}
+.done h3{font-size:17px}
+.done p{color:var(--mut);font-size:15px}
+@media(max-width:480px){form.wl{flex-direction:column;border-radius:24px}form.wl input{padding:0 12px}.btn{width:100%}}
+.stage{position:relative;align-self:end;height:clamp(440px,46vw,580px)}
+.glow{position:absolute;left:50%;top:50%;width:820px;height:680px;margin:-300px 0 0 -410px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--ac) 40%,transparent),transparent);animation:breathe 9s ease-in-out infinite;pointer-events:none}
+.ph{position:absolute;left:50%;top:13%;width:min(310px,66vw);margin-left:calc(min(310px,66vw) / -2);border-radius:46px;background:#232322;padding:9px;box-shadow:0 50px 90px -30px rgba(0,0,0,.6);border:1px solid #3a3936}
+.ph img{border-radius:38px;width:100%;height:auto}
+.tag{position:absolute;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 18px 40px -18px rgba(38,38,36,.35);font-size:14px;line-height:1.3;color:var(--mut);text-align:left}
+.tag b{font-size:26px;font-weight:600;letter-spacing:-.04em;color:var(--ink);font-variant-numeric:tabular-nums;min-width:1.3em}
+.tag strong{display:block;color:var(--ink);font-weight:500}
+.tag .dot{width:34px;height:34px;border-radius:50%;background:var(--ac);display:grid;place-items:center;color:var(--ac-ink)}
+.tag .dot svg{width:18px;height:18px}
+.t1{left:-4%;top:42%}
+.t2{right:-4%;top:70%}
+.float{animation:float 6s ease-in-out infinite}
+.t2 .float,.t2.float{animation-delay:-3s}
+@media(max-width:480px){.t2{display:none}}
+@media(max-width:860px){.stage{max-width:520px;width:100%;margin:24px auto 0}}
+@media(max-width:760px){.t1{left:0;top:52%}.t2{right:0;top:76%}.tag{font-size:13px;padding:10px 12px}.tag b{font-size:21px}}
+
+/* entrance motion */
+.js .in{opacity:0;transform:translateY(14px);filter:blur(6px)}
+.js.go .in{opacity:1;transform:none;filter:none;transition:opacity .9s var(--ease),transform .9s var(--ease),filter .9s var(--ease);transition-delay:var(--d,0s)}
+.js .w{display:inline-block;opacity:0;transform:translateY(.25em);filter:blur(8px)}
+.js.go .w{opacity:1;transform:none;filter:none;transition:opacity .8s var(--ease),transform .8s var(--ease),filter .8s var(--ease);transition-delay:calc(.08s * var(--i))}
+.js .ph{transform:translateY(80px);opacity:0}
+.js.go .ph{transform:none;opacity:1;transition:transform 1.3s var(--ease) .45s,opacity .8s ease .45s}
+.js .tag{opacity:0;transform:translateY(12px) scale(.96)}
+.js.go .tag{opacity:1;transform:none;transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:var(--d)}
+.js .rv{opacity:0;transform:translateY(20px)}
+.js .rv.on{opacity:1;transform:none;transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+
+/* how */
+.how{background:transparent}
+.how .head{max-width:620px}
+.how .head .lede{margin-top:16px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,56px);margin-top:clamp(40px,5vw,64px)}
+.ic{width:44px;height:44px;border-radius:14px;background:var(--ac-soft);display:grid;place-items:center;margin-bottom:20px;transition:transform .4s var(--ease)}
+.steps>div:hover .ic{transform:translateY(-3px) rotate(-4deg)}
+.ic svg{width:22px;height:22px;stroke:var(--ink)}
+.steps p{margin-top:8px;color:var(--mut)}
+.sci{margin-top:clamp(48px,6vw,72px);padding-top:28px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:16px 40px;align-items:baseline;justify-content:space-between}
+.sci p{max-width:62ch;color:var(--mut)}
+.sci p strong{color:var(--ink);font-weight:500}
+.sci a{font-size:15px;color:var(--ink);text-decoration-color:var(--line);text-underline-offset:4px;white-space:nowrap;transition:text-decoration-color .2s}
+.sci a:hover{text-decoration-color:var(--ink)}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+
+/* faq */
+.faq .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:40px}
+details{border-bottom:1px solid var(--line);padding:22px 0}
+details:first-child{border-top:1px solid var(--line)}
+summary{cursor:pointer;font-weight:500;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:20px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:9px;height:9px;border-right:1.5px solid var(--mut);border-bottom:1.5px solid var(--mut);transform:rotate(45deg) translateY(-3px);transition:transform .35s var(--ease)}
+details[open] summary::after{transform:rotate(-135deg) translateY(-3px)}
+details p{margin-top:12px;color:var(--mut);max-width:60ch}
+details[open] p{animation:open .45s var(--ease)}
+summary:focus-visible{outline:2px solid var(--ac);outline-offset:4px;border-radius:4px}
+@media(max-width:860px){.faq .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* closing */
+.end{text-align:center}
+.dark::before{content:"";position:absolute;left:50%;top:-60%;width:900px;height:600px;margin-left:-450px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--ac) 30%,transparent),transparent);animation:breathe 10s ease-in-out infinite;pointer-events:none}
+.dark .wrap{position:relative}
+.hero::before{display:none}
+.end h2{font-size:clamp(38px,5.6vw,72px);max-width:13ch;margin:0 auto;letter-spacing:-.045em}
+footer{padding:28px max(5vw,20px);font-size:14px;color:var(--mut);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;max-width:calc(1120px + 10vw);margin:0 auto}
+
+/* preview-only colour picker */
+.pick{position:fixed;right:16px;bottom:16px;z-index:9;display:flex;gap:8px;align-items:center;padding:8px 10px 8px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);box-shadow:0 12px 30px -12px rgba(0,0,0,.3);font-size:13px;color:var(--mut)}
+.pick button{width:28px;height:28px;border-radius:50%;border:2px solid var(--card);outline:2px solid transparent;cursor:pointer;padding:0;transition:transform .2s var(--ease)}
+.pick button:hover{transform:scale(1.1)}
+.pick button[aria-pressed=true]{outline-color:var(--ink)}
+
+@keyframes breathe{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.08);opacity:1}}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -6px}}
+@keyframes shake{0%,100%{translate:0}20%{translate:-6px}40%{translate:6px}60%{translate:-4px}80%{translate:3px}}
+@keyframes pop{0%{opacity:0;transform:scale(.94)}100%{opacity:1;transform:none}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes open{0%{opacity:0;transform:translateY(-6px)}100%{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.js .in,.js .w,.js .ph,.js .tag,.js .rv{opacity:1!important;transform:none!important;filter:none!important}.done path{stroke-dashoffset:0}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<header class="top" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#top"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="currentColor"/><path d="M20 40c0-10 5-18 12-18s12 8 12 18" fill="none" stroke="var(--bg)" stroke-width="6" stroke-linecap="round"/></svg>Nibblr</a>
+    <nav aria-label="Sections"><a href="#how">How it works</a><a href="#faq">Questions</a></nav>
+    <a class="pill" href="#top" data-focus>Join the waitlist</a>
+  </div>
+</header>
+
+<section class="band hero dark" id="top">
+  <div class="wrap">
+    <div class="copy">
+      <h1 id="h1">Stop biting your nails. For good.</h1>
+      <p class="lede in" style="--d:.45s">A few minutes a day to understand the habit and replace it, using methods that hold up in research.</p>
+      <div class="join in" style="--d:.6s">
+        <form class="wl" novalidate>
+          <label class="vh" for="e1">Email address</label>
+          <input id="e1" type="email" name="email" placeholder="Your email" autocomplete="email" required>
+          <button class="btn" type="submit">Join the waitlist</button>
+        </form>
+        <p class="err" role="alert"></p>
+        <p class="note">Be the first to try it. No spam, ever.</p>
+        <div class="done" role="status"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16"/><path d="M10 16.5l4 4 8-9"/></svg><div><h3>You're on the list.</h3><p>We'll email you as soon as Nibblr is ready.</p></div></div>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="glow" aria-hidden="true"></div>
+      <span class="label in" style="--d:1.1s">Coming to iPhone and Android</span>
+      <div class="ph" aria-hidden="true"><img src="img/today.webp" alt="" width="600" height="1298"></div>
+      <div class="tag t1" style="--d:1.3s" aria-hidden="true"><b id="count">0</b><span><strong>of the last 28 days</strong>bite-free</span></div>
+      <div class="tag t2" style="--d:1.55s" aria-hidden="true"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><strong>Urge handled</strong>60 seconds, done</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band how" id="how">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>Small steps, a few minutes a day.</h2>
+      <p class="lede">Willpower shows up too late. Nibblr helps you retrain the habit itself.</p>
+    </div>
+    <div class="steps">
+      <div class="rv" style="--d:0s"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg></div><h3>Understand why you bite</h3><p>Short lessons on what drives the habit and what sets yours off.</p></div>
+      <div class="rv" style="--d:.12s"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12"/><path d="M11 11.5v-2a1.5 1.5 0 0 1 3 0V12"/><path d="M14 10.5a1.5 1.5 0 0 1 3 0V12"/><path d="M17 11.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1.5a6 6 0 0 1-4.6-2.2L4.6 15.6a1.5 1.5 0 0 1 2.3-1.9L8 15"/></svg></div><h3>Swap it in the moment</h3><p>When an urge hits, simple tools keep your hands busy until it passes.</p></div>
+      <div class="rv" style="--d:.24s"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16"/><path d="M7 15l4-4 3 3 5-6"/></svg></div><h3>Progress that forgives</h3><p>Your score counts good days out of the last 28. A slip never resets you to zero.</p></div>
+    </div>
+    <div class="sci rv">
+      <p><strong>Grounded in research.</strong> Nibblr is built on Habit Reversal Training, the most studied approach for nail biting. Every lesson cites its sources.</p>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/12590622/" rel="noopener">Read a key study</a>
+    </div>
+  </div>
+</section>
+
+<section class="band faq" id="faq">
+  <div class="wrap">
+    <h2 class="rv">Questions.</h2>
+    <div class="rv" style="--d:.1s">
+      <details><summary>When does Nibblr launch?</summary><p>We're testing it now. People on the waitlist get access first.</p></details>
+      <details><summary>How much will it cost?</summary><p>Joining the waitlist is free. We'll share pricing before launch, and waitlist members will get the best offer.</p></details>
+      <details><summary>How much time does it take?</summary><p>You choose a daily goal when you start. Most people pick five minutes.</p></details>
+      <details><summary>Is it a medical treatment?</summary><p>No. Nibblr is a self-help app based on published research. If biting causes pain, infection or real distress, please talk to a doctor.</p></details>
+      <details><summary>What happens to my email?</summary><p>We only use it to tell you about Nibblr. We never sell or share it, and you can ask us to delete it anytime.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band end dark">
+  <div class="wrap">
+    <h2 class="rv">Give your hands a break.</h2>
+    <div class="join rv" style="--d:.12s">
+      <form class="wl" novalidate>
+        <label class="vh" for="e2">Email address</label>
+        <input id="e2" type="email" name="email" placeholder="Your email" autocomplete="email" required>
+        <button class="btn" type="submit">Join the waitlist</button>
+      </form>
+      <p class="err" role="alert"></p>
+      <p class="note">Be the first to try it. No spam, ever.</p>
+      <div class="done" role="status"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16"/><path d="M10 16.5l4 4 8-9"/></svg><div><h3>You're on the list.</h3><p>We'll email you as soon as Nibblr is ready.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<footer><span>&copy; <span id="yr"></span> Nibblr</span><span>No cookies. Visits are counted anonymously.</span></footer>
+
+<script>
+{
+// Where signups and visit counts are sent (Supabase project "nibblr"). Empty both to run in preview mode.
+const SUPABASE_URL = 'https://pmwagntbzawhauyofjlb.supabase.co';
+// Public "anon" key: safe to publish. It can only call the two add-a-row functions, never read data.
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBtd2FnbnRiemF3aGF1eW9mamxiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1OTYwNzAsImV4cCI6MjExMjE3MjA3MH0.69FHD-0goZDkK7UEiKKtEykkBvbWHoeTlJUmYDjTw0A';
+const live = SUPABASE_URL && SUPABASE_KEY;
+const root = document.documentElement;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+document.getElementById('yr').textContent = new Date().getFullYear();
+const nav = document.getElementById('nav');
+addEventListener('scroll', () => nav.classList.toggle('s', scrollY > 8), { passive: true });
+document.querySelector('[data-focus]').addEventListener('click', () => setTimeout(() => document.getElementById('e1').focus({ preventScroll: true }), 400));
+
+// ---- Motion ----
+// Headline: each word fades up out of a soft blur, one after another.
+const h1 = document.getElementById('h1');
+h1.setAttribute('aria-label', h1.textContent);
+h1.innerHTML = h1.textContent.split(' ').map((w, i) => `<span class="w" aria-hidden="true" style="--i:${i}">${w}</span>`).join(' ');
+// Start the entrance once fonts are ready, so nothing jumps.
+const start = () => requestAnimationFrame(() => root.classList.add('go'));
+(document.fonts && document.fonts.ready ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 800))]) : Promise.resolve()).then(start);
+// Count the score up from 0 to 18.
+const count = document.getElementById('count');
+const runCount = () => {
+  if (reduce) { count.textContent = '18'; return; }
+  const t0 = performance.now(), dur = 1400;
+  const tick = now => { const p = Math.min(1, (now - t0) / dur); count.textContent = Math.round(18 * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+};
+setTimeout(runCount, reduce ? 0 : 1400);
+// After the tags land, let them float gently.
+setTimeout(() => document.querySelectorAll('.tag').forEach(t => t.classList.add('float')), 2600);
+// Sections fade up as they scroll into view.
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+// ---- Anonymous visit counting: no cookies, a random id that lasts only for this browser tab ----
+let sid;
+try { sid = sessionStorage.getItem('nb_sid'); if (!sid) { sid = crypto.randomUUID(); sessionStorage.setItem('nb_sid', sid); } } catch (e) { sid = String(Math.random()).slice(2); }
+const qs = new URLSearchParams(location.search);
+const ref = (() => { try { const h = new URL(document.referrer).hostname; return h && h !== location.hostname ? h : ''; } catch (e) { return ''; } })();
+const base = {
+  p_session: sid, p_path: location.pathname, p_referrer: ref,
+  p_utm_source: qs.get('utm_source') || qs.get('ref') || '', p_utm_medium: qs.get('utm_medium') || '', p_utm_campaign: qs.get('utm_campaign') || '',
+  p_device: matchMedia('(max-width: 760px)').matches ? 'mobile' : 'desktop'
+};
+const rpc = (fn, body, keep) => !live ? Promise.resolve({ ok: true }) : fetch(`${SUPABASE_URL}/rest/v1/rpc/${fn}`, {
+  method: 'POST', keepalive: !!keep,
+  headers: { 'Content-Type': 'application/json', apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` },
+  body: JSON.stringify(body)
+});
+const track = type => rpc('track_event', { ...base, p_type: type }, true).catch(() => {});
+track('view');
+
+// "Engaged" means they stayed 15 seconds, scrolled past the first screen, or clicked. Visits without it count as bounces.
+let engaged = false;
+const engage = () => { if (!engaged) { engaged = true; track('engaged'); } };
+setTimeout(engage, 15000);
+addEventListener('scroll', () => { if (scrollY > innerHeight * 0.6) engage(); }, { passive: true });
+document.addEventListener('click', engage);
+
+// ---- Waitlist forms ----
+for (const box of document.querySelectorAll('.join')) {
+  const form = box.querySelector('form'), err = box.querySelector('.err'), btn = form.querySelector('button'), input = form.querySelector('input');
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    err.style.display = 'none';
+    const email = input.value.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+      err.textContent = 'Please check your email address.'; err.style.display = 'block';
+      form.classList.remove('shake'); void form.offsetWidth; form.classList.add('shake');
+      input.focus(); return;
+    }
+    btn.disabled = true; btn.textContent = 'Joining';
+    try {
+      const res = await rpc('join_waitlist', { ...base, p_email: email });
+      if (!res.ok) throw new Error('save failed');
+      for (const b of document.querySelectorAll('.join')) { b.querySelector('form').style.display = 'none'; b.querySelector('.note').style.display = 'none'; b.querySelector('.done').style.display = 'flex'; }
+      engage();
+    } catch (x) {
+      err.textContent = 'Something went wrong. Please try again.'; err.style.display = 'block';
+    } finally { btn.disabled = false; btn.textContent = 'Join the waitlist'; }
+  });
+}
+}
+</script>
+</body>
+</html>
