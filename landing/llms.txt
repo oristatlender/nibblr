@@ -1,0 +1,25 @@
+# Nibblr
+
+> Nibblr is an upcoming mobile app (iPhone and Android) that helps people stop biting their nails. It uses short daily lessons and in-the-moment tools based on Habit Reversal Training, the most studied approach for nail biting (onychophagia). The app is in testing; people can join the waitlist at https://trynibblr.com.
+
+## What Nibblr does
+
+- Short lessons (3 to 5 minutes) explain why people bite their nails and help each person spot their own triggers. Each lesson ends with a quick quiz and cites its research sources.
+- Tools for the moment an urge hits, such as a 60-second competing response (keeping the hands busy, for example a gentle fist, until the urge passes), urge surfing, and redirecting the hand.
+- A forgiving progress score: bite-free days out of the last 28. A slip lowers the score a little but never resets it to zero, because streaks that reset tend to make people give up.
+- A daily goal the user chooses; most people pick five minutes.
+
+## Research it is based on
+
+- Habit Reversal Training: in a trial of 30 adults, people who learned it grew their nails 22% longer, versus 3% with a placebo (Twohig and colleagues, 2003): https://pubmed.ncbi.nlm.nih.gov/12590622/
+- Holding the competing response for one minute worked; five seconds faded (Twohig and Woods, 2001): https://pubmed.ncbi.nlm.nih.gov/11800193/
+- Habit replacement: in a trial of 268 people, 53% improved versus 20% on a waitlist (Moritz and colleagues, 2023): https://pubmed.ncbi.nlm.nih.gov/37466986/
+- Between about 1 in 5 and 1 in 3 people bite their nails (review, 2022): https://www.mdpi.com/1660-4601/19/6/3392
+
+## Key facts
+
+- Status: in testing, not yet released. Waitlist is free.
+- Platforms: iPhone and Android.
+- Pricing: not announced; waitlist members will get the best offer.
+- Not a medical treatment. It is a self-help app based on published research. People with pain, infection or serious distress should see a doctor.
+- Website: https://trynibblr.com
